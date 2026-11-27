@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package ayap.aluno;
-
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 /**
  *
  * @author Ayla
@@ -11,12 +13,15 @@ package ayap.aluno;
 public class Formulario extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulario.class.getName());
-
+    
+     private List<Aluno> listaAlunos = new ArrayList<>();
     /**
      * Creates new form Formulário
      */
     public Formulario() {
         initComponents();
+        
+        listaAlunos = operacoes.carregarAlunosDoCSV();
     }
 
     /**
@@ -41,7 +46,7 @@ public class Formulario extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         campoTelefone = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        campoDataN = new javax.swing.JTextField();
+        campoData = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -92,7 +97,7 @@ public class Formulario extends javax.swing.JFrame {
         jLabel7.setForeground(new java.awt.Color(51, 51, 51));
         jLabel7.setText("Data de Nascimento");
 
-        campoDataN.addActionListener(this::campoDataNActionPerformed);
+        campoData.addActionListener(this::campoDataActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -128,7 +133,7 @@ public class Formulario extends javax.swing.JFrame {
                                         .addComponent(campoMatricula))
                                     .addComponent(jLabel7))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(campoDataN, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(campoData, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(188, 188, 188)
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -150,7 +155,7 @@ public class Formulario extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(campoDataN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(campoData, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
@@ -172,20 +177,34 @@ public class Formulario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        Aluno aluno = operacoes.criarAluno(
-                Integer.parseInt(campoMatricula.getText()), 
-                campoNome.getText(),
-                Integer.parseInt(campoIdade.getText()),
-                campoDataN.getText(),
-                campoTelefone.getText(),
-                campoCPF.getText()
-        );
-        System.out.println(aluno.getMatricula());
-        System.out.println(aluno.getNome());
-        System.out.println(aluno.getIdade());
-        System.out.println(aluno.getData());
-        System.out.println(aluno.getTelefone());
-        System.out.println(aluno.getCPF());
+        try {
+            
+            Aluno aluno = operacoes.criarAluno(
+                    Integer.parseInt(campoMatricula.getText()),
+                    campoNome.getText(),
+                    Integer.parseInt(campoIdade.getText()),
+                    campoData.getText(),
+                    campoTelefone.getText(),
+                    campoCPF.getText()
+            );
+            listaAlunos.add(aluno);
+            operacoes.salvarAlunosEmCSV(listaAlunos);
+//        System.out.println(listaAlunos.get(0).getMatricula());
+//        System.out.println(aluno.getNome());
+//        System.out.println(aluno.getIdade());
+//        System.out.println(aluno.getData());
+//        System.out.println(aluno.getTelefone());
+//        System.out.println(aluno.getCPF());
+        } catch (IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Erro ao gravar CSV: " + ex.getMessage());
+        }catch (java.text.ParseException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this, 
+                "Data de nascimento inválida! Digite no formato dd/MM/yyyy.", 
+                "Erro de Formato", 
+                javax.swing.JOptionPane.ERROR_MESSAGE
+    );
+}
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void campoNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoNomeActionPerformed
@@ -208,9 +227,9 @@ public class Formulario extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_campoTelefoneActionPerformed
 
-    private void campoDataNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoDataNActionPerformed
+    private void campoDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoDataActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_campoDataNActionPerformed
+    }//GEN-LAST:event_campoDataActionPerformed
 
     /**
      * @param args the command line arguments
@@ -239,7 +258,7 @@ public class Formulario extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField campoCPF;
-    private javax.swing.JTextField campoDataN;
+    private javax.swing.JTextField campoData;
     private javax.swing.JTextField campoIdade;
     private javax.swing.JTextField campoMatricula;
     private javax.swing.JTextField campoNome;
