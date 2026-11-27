@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package ayap.aluno;
-import java.util.Calendar;
+import java.util.Date;
+//import java.util.Calendar;
 /**
  *
  * @author ollopo
@@ -15,19 +16,25 @@ deve ser do tipo date e armazenar no nosso formato dd/mm/yyyy, telefone, CPF.mat
 deve ser do tipo date e armazenar no nosso formato dd/mm/yyyy, telefone, CPF.
 */
 public class Aluno {
-    private Calendar dataNascimento;
+    private Date dataNascimento;
     private int matricula;
     private String nome;
     private int idade;
     private String telefone;
     private String CPF;
     
-    public static void main(String args[]){
-        Calendar dataNascimento = Calendar.getInstance();
-        dataNascimento.set(2006, 01, 04);
-        System.out.println("Data Agora: "+dataNascimento.get(Calendar.YEAR));
-        System.out.println("Ola mundo");
+    public Aluno(){
+        
     }
+    public Aluno(int matricula, String nome, int idade, Date dataNascimento, String telefone, String CPF){
+        this.matricula = matricula;
+        this.nome = nome;
+        this.idade = idade;
+        this.telefone = telefone;
+        this.dataNascimento = dataNascimento;
+        this.CPF = CPF;
+    }
+    
     public void setMatricula(int valor){
         matricula = valor;
     }
@@ -40,8 +47,11 @@ public class Aluno {
     public void setTelefone(String valor){
         telefone = valor;
     }
-    public void setCPF(int valor){
-        matricula = valor;
+    public void setCPF(String valor){
+        CPF = valor;
+    }
+    public void setData(Date valor){
+        dataNascimento = valor;
     }
     public int getMatricula(){
         return matricula;
@@ -55,7 +65,10 @@ public class Aluno {
     public String getTelefone(){
         return telefone;
     }
-    public int getCPF(){
-        return matricula;
+    public String getCPF(){
+        return CPF;
+    }
+    public Date getData(){
+        return dataNascimento;
     }
 }
