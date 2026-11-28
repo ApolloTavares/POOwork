@@ -147,4 +147,16 @@ public class operacoes {
          + "Aluno Mais Velho:\n"
          + "Nome: " + maisVelho.getNome() + " | Matrícula: " + maisVelho.getMatricula() + " | Idade: " + maisVelho.getIdade() + " anos";
 }
+    public static void inserirAlunoNaPosicao(List<Aluno> listaAlunos, Aluno novoAluno, int posicao) throws IndexOutOfBoundsException {
+    int indice = posicao - 1; // Converte posição humana (1, 2, 3...) para índice Java (0, 1, 2...)
+
+    // Valida se a posição informada é válida (entre 1 e tamanho + 1)
+    if (indice < 0 || indice > listaAlunos.size()) {
+        throw new IndexOutOfBoundsException(
+            "Posição inválida! Informe um número entre 1 e " + (listaAlunos.size() + 1) + "."
+        );
+    }
+
+    listaAlunos.add(indice, novoAluno);
+}
 }

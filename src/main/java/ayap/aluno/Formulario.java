@@ -50,6 +50,7 @@ public class Formulario extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -111,6 +112,9 @@ public class Formulario extends javax.swing.JFrame {
         jButton4.setText("Verificar Idades");
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
+        jButton5.setText("Inserir na Posição");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -146,7 +150,7 @@ public class Formulario extends javax.swing.JFrame {
                         .addComponent(campoData, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(46, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButton2)
@@ -154,7 +158,9 @@ public class Formulario extends javax.swing.JFrame {
                 .addComponent(jButton3)
                 .addGap(18, 18, 18)
                 .addComponent(jButton4)
-                .addGap(45, 45, 45))
+                .addGap(18, 18, 18)
+                .addComponent(jButton5)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -190,7 +196,8 @@ public class Formulario extends javax.swing.JFrame {
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2)
                     .addComponent(jButton3)
-                    .addComponent(jButton4))
+                    .addComponent(jButton4)
+                    .addComponent(jButton5))
                 .addGap(20, 20, 20))
         );
 
@@ -431,6 +438,86 @@ public class Formulario extends javax.swing.JFrame {
         );
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // Abre caixa de diálogo já sugerindo a 3ª posição, mas permitindo qualquer número
+        String entradaPosicao = javax.swing.JOptionPane.showInputDialog(
+            this,
+            "Digite a posição onde deseja inserir o aluno (ex: 3 para terceira posição):",
+            "3"
+        );
+
+        if (entradaPosicao == null || entradaPosicao.trim().isEmpty()) {
+            return;
+        }
+
+        try {
+            int posicao = Integer.parseInt(entradaPosicao.trim());
+            int matricula = Integer.parseInt(campoMatricula.getText().trim());
+
+            // 1. Garante que não há matrícula duplicada (Questão 1b)
+            operacoes.validarMatriculaDuplicada(listaAlunos, matricula);
+
+            // 2. Cria o objeto Aluno com os dados preenchidos no formulário
+            Aluno aluno = operacoes.criarAluno(
+                    matricula,
+                    campoNome.getText(),
+                    Integer.parseInt(campoIdade.getText().trim()),
+                    campoData.getText().trim(),
+                    campoTelefone.getText(),
+                    campoCPF.getText()
+            );
+
+            // 3. Insere na posição desejada de forma genérica (Questão 1f)
+            operacoes.inserirAlunoNaPosicao(listaAlunos, aluno, posicao);
+
+            // 4. Atualiza o arquivo CSV para refletir a nova ordem da lista
+            operacoes.salvarAlunosEmCSV(listaAlunos);
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Aluno inserido com sucesso na " + posicao + "ª posição!",
+                "Inserção Concluída",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (IndexOutOfBoundsException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                ex.getMessage(),
+                "Posição Inválida",
+                javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+        } catch (verificarAlunoDuplicado ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                ex.getMessage(),
+                "Matrícula Duplicada",
+                javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Posição, Matrícula e Idade devem ser números inteiros válidos.",
+                "Erro de Entrada",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        } catch (java.text.ParseException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Data de nascimento inválida! Digite no formato dd/MM/yyyy.",
+                "Erro de Formato",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        } catch (IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao gravar CSV: " + ex.getMessage(),
+                "Erro de Arquivo",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_jButton5ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -467,6 +554,7 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
