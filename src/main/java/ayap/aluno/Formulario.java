@@ -544,7 +544,7 @@ public class Formulario extends javax.swing.JFrame {
             );
             return;
         }
-
+//
         // Abre o novo formulário passando a lista de alunos
         TelaListagem tela = new TelaListagem(listaAlunos);
         tela.setVisible(true);
