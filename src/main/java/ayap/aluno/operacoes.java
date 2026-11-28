@@ -123,4 +123,28 @@ public class operacoes {
     }
     return null; // Retorna null se não encontrar ninguém
 }
+    public static String encontrarMaisNovoEMaisVelho(List<Aluno> listaAlunos) {
+    if (listaAlunos == null || listaAlunos.isEmpty()) {
+        return "A lista de alunos está vazia!";
+    }
+
+    // Inicializa ambos assumindo que o primeiro aluno é o mais novo e o mais velho
+    Aluno maisNovo = listaAlunos.get(0);
+    Aluno maisVelho = listaAlunos.get(0);
+
+    // Percorre toda a lista comparando as idades
+    for (Aluno a : listaAlunos) {
+        if (a.getIdade() < maisNovo.getIdade()) {
+            maisNovo = a;
+        }
+        if (a.getIdade() > maisVelho.getIdade()) {
+            maisVelho = a;
+        }
+    }
+
+    return "Aluno Mais Novo:\n"
+         + "Nome: " + maisNovo.getNome() + " | Matrícula: " + maisNovo.getMatricula() + " | Idade: " + maisNovo.getIdade() + " anos\n\n"
+         + "Aluno Mais Velho:\n"
+         + "Nome: " + maisVelho.getNome() + " | Matrícula: " + maisVelho.getMatricula() + " | Idade: " + maisVelho.getIdade() + " anos";
+}
 }
