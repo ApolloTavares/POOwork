@@ -178,6 +178,10 @@ public class Formulario extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         try {
+            int matricula = Integer.parseInt(campoMatricula.getText().trim());
+            
+            // 1. Verifica se a matrícula já existe (lança exceção se duplicada)
+            operacoes.validarMatriculaDuplicada(listaAlunos, matricula);
             
             Aluno aluno = operacoes.criarAluno(
                     Integer.parseInt(campoMatricula.getText()),
@@ -203,8 +207,17 @@ public class Formulario extends javax.swing.JFrame {
                 "Data de nascimento inválida! Digite no formato dd/MM/yyyy.", 
                 "Erro de Formato", 
                 javax.swing.JOptionPane.ERROR_MESSAGE
-    );
-}
+            );
+        }
+        catch (verificarAlunoDuplicado ex) {
+            // Captura a exceção de matrícula duplicada e exibe alerta
+            javax.swing.JOptionPane.showMessageDialog(
+                this, 
+                ex.getMessage(), 
+                "Matrícula Duplicada", 
+                javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void campoNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoNomeActionPerformed

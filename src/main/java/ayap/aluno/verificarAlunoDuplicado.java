@@ -9,6 +9,9 @@ package ayap.aluno;
  *
  * @author ollopo
  */
-public class verificarAlunoDuplicado {
+public class verificarAlunoDuplicado extends Exception {
     
+    public verificarAlunoDuplicado(String mensagem) {
+        super(mensagem);
+    }
 }
