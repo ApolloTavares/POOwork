@@ -58,7 +58,7 @@ public class operacoes {
 
     public static List<Aluno> carregarAlunosDoCSV() {
         List<Aluno> listaCarregada = new ArrayList<>();
-        File arquivo = new File("ListagemAlunos.txt");
+        File arquivo = new File("ListagemAlunos.csv");
 
         if (!arquivo.exists()) {
             return listaCarregada;
@@ -114,5 +114,13 @@ public class operacoes {
             throw new verificarAlunoDuplicado("Já existe um aluno cadastrado com a matrícula " + matricula + "!");
         }
     }
+}
+    public static Aluno buscarAlunoPorMatricula(List<Aluno> listaAlunos, int matricula) {
+    for (Aluno a : listaAlunos) {
+        if (a.getMatricula() == matricula) {
+            return a; // Retorna o objeto Aluno encontrado
+        }
+    }
+    return null; // Retorna null se não encontrar ninguém
 }
 }
