@@ -240,7 +240,7 @@ public class Formulario extends javax.swing.JFrame {
             );
         }
     }//GEN-LAST:event_jButton1ActionPerformed
-
+//
     private void campoNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campoNomeActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_campoNomeActionPerformed
