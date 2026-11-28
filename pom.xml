@@ -11,4 +11,19 @@
         <exec.mainClass>ayap.aluno.Aluno</exec.mainClass>
     </properties>
     <name>Aluno</name>
+    <dependencies>
+        <!-- Hibernate Core -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.4.4.Final</version>
+        </dependency>
+
+        <!-- Banco de Dados HSQLDB (Embutido) -->
+        <dependency>
+            <groupId>org.hsqldb</groupId>
+            <artifactId>hsqldb</artifactId>
+            <version>2.7.2</version>
+        </dependency>
+    </dependencies>
 </project>

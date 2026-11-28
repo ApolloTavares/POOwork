@@ -53,6 +53,7 @@ public class Formulario extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jButton7 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
 
         jButton6.setText("jButton6");
 
@@ -122,6 +123,9 @@ public class Formulario extends javax.swing.JFrame {
         jButton7.setText("Listar Alunos");
         jButton7.addActionListener(this::jButton7ActionPerformed);
 
+        jButton8.setText("Atualizar");
+        jButton8.addActionListener(this::jButton8ActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -170,7 +174,9 @@ public class Formulario extends javax.swing.JFrame {
                         .addComponent(jButton5))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jButton7)))
+                        .addComponent(jButton7)
+                        .addGap(38, 38, 38)
+                        .addComponent(jButton8)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -210,7 +216,9 @@ public class Formulario extends javax.swing.JFrame {
                     .addComponent(jButton4)
                     .addComponent(jButton5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
-                .addComponent(jButton7)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton7)
+                    .addComponent(jButton8))
                 .addContainerGap())
         );
 
@@ -224,34 +232,48 @@ public class Formulario extends javax.swing.JFrame {
             // 1. Verifica se a matrícula já existe (lança exceção se duplicada)
             operacoes.validarMatriculaDuplicada(listaAlunos, matricula);
             
+            // 2. Cria o objeto Aluno
             Aluno aluno = operacoes.criarAluno(
-                    Integer.parseInt(campoMatricula.getText()),
-                    campoNome.getText(),
-                    Integer.parseInt(campoIdade.getText()),
-                    campoData.getText(),
-                    campoTelefone.getText(),
-                    campoCPF.getText()
+                    matricula,
+                    campoNome.getText().trim(),
+                    Integer.parseInt(campoIdade.getText().trim()),
+                    campoData.getText().trim(),
+                    campoTelefone.getText().trim(),
+                    campoCPF.getText().trim()
             );
+            
+            // 3. Adiciona na lista em memória e grava apenas no arquivo ListagemAlunos.csv
             listaAlunos.add(aluno);
             operacoes.salvarAlunosEmCSV(listaAlunos);
-//        System.out.println(listaAlunos.get(0).getMatricula());
-//        System.out.println(aluno.getNome());
-//        System.out.println(aluno.getIdade());
-//        System.out.println(aluno.getData());
-//        System.out.println(aluno.getTelefone());
-//        System.out.println(aluno.getCPF());
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Aluno salvo no arquivo CSV com sucesso!",
+                "Sucesso",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
         } catch (IOException ex) {
-            javax.swing.JOptionPane.showMessageDialog(null, "Erro ao gravar CSV: " + ex.getMessage());
-        }catch (java.text.ParseException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this, 
+                "Erro ao gravar CSV: " + ex.getMessage(),
+                "Erro de Arquivo",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this, 
+                "Matrícula e Idade devem ser números inteiros válidos.", 
+                "Erro de Entrada", 
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        } catch (java.text.ParseException ex) {
             javax.swing.JOptionPane.showMessageDialog(
                 this, 
                 "Data de nascimento inválida! Digite no formato dd/MM/yyyy.", 
                 "Erro de Formato", 
                 javax.swing.JOptionPane.ERROR_MESSAGE
             );
-        }
-        catch (verificarAlunoDuplicado ex) {
-            // Captura a exceção de matrícula duplicada e exibe alerta
+        } catch (verificarAlunoDuplicado ex) {
             javax.swing.JOptionPane.showMessageDialog(
                 this, 
                 ex.getMessage(), 
@@ -550,6 +572,37 @@ public class Formulario extends javax.swing.JFrame {
         tela.setVisible(true);
     }//GEN-LAST:event_jButton7ActionPerformed
 
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        // 1. Lê todos os alunos diretamente do arquivo ListagemAlunos.csv
+        List<Aluno> alunosDoCSV = operacoes.carregarAlunosDoCSV();
+
+        try {
+            AlunoHibernateDAO hibernateDAO = new AlunoHibernateDAO();
+
+            // 2. Sincroniza o banco com o CSV (inclusive se o CSV tiver sido esvaziado)
+            hibernateDAO.sincronizarComCSV(alunosDoCSV);
+
+            // 3. Atualiza a lista em memória
+            listaAlunos = alunosDoCSV;
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Banco de dados sincronizado com ListagemAlunos.csv (" + alunosDoCSV.size() + " aluno(s))!",
+                "Sincronização Concluída",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao sincronizar alunos com o banco de dados: " + ex.getMessage(),
+                "Erro de Banco de Dados",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_jButton8ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -589,6 +642,7 @@ public class Formulario extends javax.swing.JFrame {
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

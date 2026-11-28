@@ -3,6 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package ayap.aluno;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.util.Date;
 //import java.util.Calendar;
 /**
@@ -15,12 +22,27 @@ matrícula, nome, idade, dataNascimento onde
 deve ser do tipo date e armazenar no nosso formato dd/mm/yyyy, telefone, CPF.matrícula, nome, idade, dataNascimento onde
 deve ser do tipo date e armazenar no nosso formato dd/mm/yyyy, telefone, CPF.
 */
+@Entity
+@Table(name = "ALUNO")
 public class Aluno {
+    @Temporal(TemporalType.DATE)
+    @Column(name = "DATA_NASCIMENTO")
     private Date dataNascimento;
+    
+    @Id
+    @Column(name = "MATRICULA")
     private int matricula;
+    
+    @Column(name = "NOME", nullable = false, length = 100)
     private String nome;
+    
+    @Column(name = "IDADE")
     private int idade;
+    
+    @Column(name = "TELEFONE", length = 20)
     private String telefone;
+    
+    @Column(name = "CPF", length = 14)
     private String CPF;
     
     public Aluno(){
