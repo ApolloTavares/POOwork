@@ -229,10 +229,10 @@ public class Formulario extends javax.swing.JFrame {
         try {
             int matricula = Integer.parseInt(campoMatricula.getText().trim());
             
-            // 1. Verifica se a matrícula já existe (lança exceção se duplicada)
+            //Verifica se a matrícula já existe (lança exceção se duplicada)
             operacoes.validarMatriculaDuplicada(listaAlunos, matricula);
             
-            // 2. Cria o objeto Aluno
+            //Cria o objeto Aluno
             Aluno aluno = operacoes.criarAluno(
                     matricula,
                     campoNome.getText().trim(),
@@ -242,7 +242,7 @@ public class Formulario extends javax.swing.JFrame {
                     campoCPF.getText().trim()
             );
             
-            // 3. Adiciona na lista em memória e grava apenas no arquivo ListagemAlunos.csv
+            //Adiciona na lista em memória e grava apenas no arquivo ListagemAlunos.csv
             listaAlunos.add(aluno);
             operacoes.salvarAlunosEmCSV(listaAlunos);
 
@@ -259,7 +259,7 @@ public class Formulario extends javax.swing.JFrame {
                 "Erro de Arquivo",
                 javax.swing.JOptionPane.ERROR_MESSAGE
             );
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException ex) {//Caso escreva algo que não é um número
             javax.swing.JOptionPane.showMessageDialog(
                 this, 
                 "Matrícula e Idade devem ser números inteiros válidos.", 
@@ -312,7 +312,7 @@ public class Formulario extends javax.swing.JFrame {
             this, 
             "Digite a matrícula do aluno que deseja buscar:", 
             "Buscar Aluno", 
-            javax.swing.JOptionPane.QUESTION_MESSAGE
+            javax.swing.JOptionPane.QUESTION_MESSAGE //Icone de ?
         );
 
         // Se o usuário cancelar ou deixar em branco, encerra o método
@@ -328,7 +328,8 @@ public class Formulario extends javax.swing.JFrame {
                 java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
                 String dataFormatada = (alunoEncontrado.getData() != null) 
                         ? sdf.format(alunoEncontrado.getData()) : "";
-
+                        //Se o aluno realmente tem uma data de nascimento, se sim, pega e formata, se nao, retorna vazio
+                
                 // Preenche os campos do formulário com os dados do aluno encontrado
                 campoNome.setText(alunoEncontrado.getNome());
                 campoMatricula.setText(String.valueOf(alunoEncontrado.getMatricula()));
