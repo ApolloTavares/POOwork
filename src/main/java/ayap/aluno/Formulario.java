@@ -389,11 +389,11 @@ public class Formulario extends javax.swing.JFrame {
         try {
             int matriculaRemover = Integer.parseInt(entrada.trim());
             
-            // 1. Pesquisa o objeto Aluno na lista pela matrícula
+            // Pesquisa o objeto Aluno na lista pela matrícula
             Aluno alunoEncontrado = operacoes.buscarAlunoPorMatricula(listaAlunos, matriculaRemover);
 
             if (alunoEncontrado != null) {
-                // 2. Pede confirmação antes de excluir
+                // Pede confirmação antes de excluir
                 int resposta = javax.swing.JOptionPane.showConfirmDialog(
                     this,
                     "Deseja realmente remover o aluno?\n"
@@ -405,11 +405,11 @@ public class Formulario extends javax.swing.JFrame {
                 );
 
                 if (resposta == javax.swing.JOptionPane.YES_OPTION) {
-                    // 3. Executa a remoção usando a classe da Questão 5
+                    // Executa a remoção
                     AlunoDAO dao = new RemocaoAlunoDAO();
                     listaAlunos = dao.removerAluno(listaAlunos, alunoEncontrado);
 
-                    // 4. Atualiza o arquivo CSV para persistir a remoção
+                    // Atualiza o arquivo CSV para persistir a remoção
                     operacoes.salvarAlunosEmCSV(listaAlunos);
 
                     // Limpa os campos da tela
@@ -475,7 +475,7 @@ public class Formulario extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // Abre caixa de diálogo já sugerindo a 3ª posição, mas permitindo qualquer número
+        // Abre caixa de diálogo já sugerindo a 3 posição, mas permitindo qualquer número
         String entradaPosicao = javax.swing.JOptionPane.showInputDialog(
             this,
             "Digite a posição onde deseja inserir o aluno (ex: 3 para terceira posição):",
@@ -490,10 +490,10 @@ public class Formulario extends javax.swing.JFrame {
             int posicao = Integer.parseInt(entradaPosicao.trim());
             int matricula = Integer.parseInt(campoMatricula.getText().trim());
 
-            // 1. Garante que não há matrícula duplicada (Questão 1b)
+            // Garante que não há matrícula duplicada
             operacoes.validarMatriculaDuplicada(listaAlunos, matricula);
 
-            // 2. Cria o objeto Aluno com os dados preenchidos no formulário
+            // Cria o objeto Aluno com os dados preenchidos no formulário
             Aluno aluno = operacoes.criarAluno(
                     matricula,
                     campoNome.getText(),
@@ -503,10 +503,10 @@ public class Formulario extends javax.swing.JFrame {
                     campoCPF.getText()
             );
 
-            // 3. Insere na posição desejada de forma genérica (Questão 1f)
+            // Insere na posição
             operacoes.inserirAlunoNaPosicao(listaAlunos, aluno, posicao);
 
-            // 4. Atualiza o arquivo CSV para refletir a nova ordem da lista
+            // Atualiza o arquivo CSV
             operacoes.salvarAlunosEmCSV(listaAlunos);
 
             javax.swing.JOptionPane.showMessageDialog(
@@ -574,16 +574,16 @@ public class Formulario extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
-        // 1. Lê todos os alunos diretamente do arquivo ListagemAlunos.csv
+        // Lê todos os alunos diretamente do arquivo ListagemAlunos.csv
         List<Aluno> alunosDoCSV = operacoes.carregarAlunosDoCSV();
 
         try {
             AlunoHibernateDAO hibernateDAO = new AlunoHibernateDAO();
 
-            // 2. Sincroniza o banco com o CSV (inclusive se o CSV tiver sido esvaziado)
+            // Sincroniza o banco com o CSV
             hibernateDAO.sincronizarComCSV(alunosDoCSV);
 
-            // 3. Atualiza a lista em memória
+            // Atualiza a lista
             listaAlunos = alunosDoCSV;
 
             javax.swing.JOptionPane.showMessageDialog(
